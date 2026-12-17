@@ -29,7 +29,7 @@ public class CredentialRepository {
      * The one username that is allowed to log in.
      * Requirement (b): first name in lower case, e.g. "barun".
      */
-    public static final String ACCEPTED_USERNAME = "xuelijie";
+    public static final String ACCEPTED_USERNAME = "lijie";
 
     /**
      * The one password that is allowed to log in.
