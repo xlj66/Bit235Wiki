@@ -1,0 +1,65 @@
+<!--
+  Student Name : XUELIJIE
+  Student ID   : 1580892
+  Subject      : BIT235
+  Assessment   : Assessment 2 - Part A - Wiki Administrator Login
+  File         : login.html - the login screen (the "V" of MVC), rendered by Thymeleaf
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Wiki Administrator Login</title>
+    <!-- th:href builds a context-aware URL to the stylesheet in src/main/resources/static/css -->
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<main class="login-card">
+
+    <h1 class="login-title">Wiki Administrator Login</h1>
+
+    <!-- Error banner: only rendered when the controller added an "errorMessage" to the Model -->
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}">
+        Invalid username or password.
+    </div>
+
+    <!-- Notice shown after a successful logout (flash attribute) -->
+    <div class="alert alert-info" th:if="${infoMessage}" th:text="${infoMessage}">
+        You have been logged out successfully.
+    </div>
+
+    <!-- Notice shown when a protected page was requested without logging in -->
+    <div class="alert alert-info" th:if="${param.requiresLogin}">
+        Please log in to view that page.
+    </div>
+
+    <!--
+      The form posts to /login (handled by LoginController.processLogin).
+      th:object binds the form to the LoginRequest Model object, and each
+      th:field maps an input to a property of that object, so Spring can read
+      the submitted values without any manual request.getParameter() calls.
+    -->
+    <form th:action="@{/login}" th:object="${loginRequest}" method="post" novalidate>
+
+        <div class="field">
+            <label for="username">Username</label>
+            <!-- required + autofocus give basic browser-side assistance before the server-side check -->
+            <input type="text" id="username" th:field="*{username}" autocomplete="username" required/>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" autocomplete="current-password" required/>
+        </div>
+
+        <button type="submit" class="login-button">Login</button>
+    </form>
+
+    <p class="login-footer">BIT235 &ndash; Assessment 2 &ndash; Part A</p>
+
+</main>
+
+</body>
+</html>

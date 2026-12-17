@@ -1,0 +1,51 @@
+<!--
+  Student Name : XUELIJIE
+  Student ID   : 1580892
+  Subject      : BIT235
+  Assessment   : Assessment 2 - Part A - Wiki Administrator Login
+  File         : error.html - the shared error page required by task (a)
+
+  Spring Boot's BasicErrorController automatically renders the template called "error"
+  for every unhandled error (404 Not Found, 500 Internal Server Error, ...), so this one
+  file covers all error pages of the application. The error details are supplied in the
+  Model as ${status}, ${error}, ${path} and ${message}.
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Error - Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<main class="login-card error-card">
+
+    <h1 class="login-title">Something went wrong</h1>
+
+    <!-- Friendly explanation instead of the default Whitelabel error page -->
+    <div class="alert alert-error">
+        Sorry, your request could not be completed.
+    </div>
+
+    <!-- Definition list with the technical details of the error -->
+    <dl class="error-details">
+        <dt>Status</dt>
+        <!-- Elvis operator (?:) supplies a fallback value if the attribute is missing -->
+        <dd th:text="${status} ?: 'Unknown'">500</dd>
+
+        <dt>Reason</dt>
+        <dd th:text="${error} ?: 'Unexpected error'">Internal Server Error</dd>
+
+        <dt>Path requested</dt>
+        <dd th:text="${path} ?: 'unknown'">/unknown</dd>
+    </dl>
+
+    <!-- Always give the user a way back to a working page -->
+    <a class="login-button link-button" th:href="@{/login}">Back to login</a>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Student Name : XUELIJIE
+  Student ID   : 1580892
+  Subject      : BIT235
+  Assessment   : Assessment 2 - Part A - Wiki Administrator Login
+  File         : pom.xml - Maven build file (project dependencies / plugins)
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Inherit sensible default versions/plugins from the official Spring Boot parent -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.16</version>
+        <relativePath/> <!-- look the parent up in the Maven repository, not on disk -->
+    </parent>
+
+    <groupId>au.edu.mp.bit235</groupId>
+    <artifactId>Bit235Wiki</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>BIT235 Wiki - Part A</name>
+    <description>Wiki administrator login screen built with Spring Boot MVC</description>
+
+    <properties>
+        <!-- Compile and run on Java 21 (the version installed in the lab) -->
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Spring MVC + embedded Tomcat: gives us @Controller, @GetMapping, @PostMapping -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf: the view (template) engine used to render the login/welcome/error pages -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
+        <!-- JUnit 5 + MockMvc for the automated tests in src/test/java -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Lets "mvn spring-boot:run" start the app and produces an executable jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

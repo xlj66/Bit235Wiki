@@ -1,0 +1,162 @@
+/*
+ * Student Name : XUELIJIE
+ * Student ID   : 1580892
+ * Subject      : BIT235
+ * Assessment   : Assessment 2 - Part A - Wiki Administrator Login
+ * File         : style.css - shared styling for the login, welcome and error pages
+ */
+
+/* ---------- Page background ---------- */
+body {
+    margin: 0;                                  /* remove the default browser margin */
+    min-height: 100vh;                          /* fill the whole viewport height */
+    display: flex;                              /* flexbox is used to centre the card */
+    align-items: center;                        /* vertical centring */
+    justify-content: center;                    /* horizontal centring */
+    background: #eef1f5;                        /* light grey page background */
+    font-family: Arial, Helvetica, sans-serif;  /* simple, readable sans-serif stack */
+    color: #1c1c1c;                             /* near-black default text colour */
+}
+
+/* ---------- White card that holds the form ---------- */
+.login-card {
+    width: 340px;                               /* fixed card width similar to the mock-up */
+    padding: 28px 30px 22px;                    /* inner spacing around the content */
+    background: #ffffff;                        /* white panel */
+    border: 1px solid #9aa3ad;                  /* thin grey border */
+    border-radius: 4px;                         /* slightly rounded corners */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); /* soft drop shadow to lift the card */
+    box-sizing: border-box;                     /* padding is included in the 340px width */
+}
+
+/* ---------- Headings ---------- */
+.login-title {
+    margin: 0 0 20px;                           /* spacing below the title */
+    font-size: 20px;                            /* modest heading size */
+    font-weight: 600;                           /* semi-bold */
+    text-align: center;                         /* centred above the form */
+}
+
+/* ---------- One label + input pair ---------- */
+.field {
+    margin-bottom: 22px;                        /* space between the two fields */
+}
+
+.field label {
+    display: block;                             /* label sits on its own line above the input */
+    margin-bottom: 8px;                         /* gap between label and input */
+    font-size: 17px;                            /* matches the large labels in the mock-up */
+    font-weight: 600;                           /* labels are bold in the design */
+    text-align: left;
+}
+
+/* Grey input boxes exactly like the screenshot */
+.field input {
+    width: 100%;                                /* input fills the card width */
+    padding: 10px 8px;                          /* comfortable click/tap area */
+    font-size: 15px;
+    background: #d9d9d9;                        /* light grey fill from the mock-up */
+    border: 1px solid #6f6f6f;                  /* dark grey outline */
+    border-radius: 2px;
+    box-sizing: border-box;                     /* keeps the input inside the card */
+}
+
+/* Highlight the field the user is typing in */
+.field input:focus {
+    outline: 2px solid #4a90d9;                 /* blue focus ring for accessibility */
+    background: #e6e6e6;                        /* slightly lighter grey while focused */
+}
+
+/* ---------- Login button ---------- */
+.login-button {
+    display: block;                             /* block so it can be centred with margin auto */
+    margin: 6px auto 0;                         /* centred with a small gap above */
+    padding: 10px 34px;                         /* wide, easy-to-hit button */
+    font-size: 18px;
+    font-weight: 700;                           /* bold black text as in the design */
+    color: #101010;
+    /* vertical blue gradient copied from the mock-up button */
+    background: linear-gradient(to bottom, #8cbdf0 0%, #4a90d9 45%, #2e75b6 100%);
+    border: 1px solid #2a6ca8;                  /* darker blue outline */
+    border-radius: 3px;
+    cursor: pointer;                            /* pointer cursor shows it is clickable */
+    text-align: center;
+    text-decoration: none;                      /* used on the welcome/error pages as a link */
+}
+
+/* Slightly darker gradient on hover so the button reacts to the mouse */
+.login-button:hover {
+    background: linear-gradient(to bottom, #7fb3e8 0%, #3f83cd 45%, #27679f 100%);
+}
+
+/* The same look reused as a hyperlink (Logout / Back to login) */
+.link-button {
+    width: -moz-fit-content;                    /* Firefox: shrink the link to its text */
+    width: fit-content;                         /* never wider than the label, so it cannot wrap */
+    min-width: 150px;                           /* keeps the button a comfortable size */
+    white-space: nowrap;                        /* the label stays on one line */
+}
+
+/* ---------- Message banners ---------- */
+.alert {
+    margin-bottom: 18px;                        /* space below the banner */
+    padding: 10px 12px;                         /* inner spacing */
+    font-size: 14px;
+    border-radius: 3px;                         /* subtle rounding */
+    border: 1px solid transparent;              /* border colour set per variant below */
+}
+
+/* Red banner for a failed login */
+.alert-error {
+    color: #8a1f1f;                             /* dark red text */
+    background: #fde8e8;                        /* pale red background */
+    border-color: #f0b4b4;
+}
+
+/* Green banner for a successful login */
+.alert-success {
+    color: #14532d;                             /* dark green text */
+    background: #e6f6ea;                        /* pale green background */
+    border-color: #a8dcb6;
+}
+
+/* Blue banner for neutral information (logout notice) */
+.alert-info {
+    color: #1e3a5f;                             /* dark blue text */
+    background: #e7f0fa;
+    border-color: #b7d2ee;
+}
+
+/* ---------- Footer note ---------- */
+.login-footer {
+    margin: 20px 0 0;                           /* gap above the footer text */
+    font-size: 12px;
+    color: #6b7280;                             /* muted grey */
+    text-align: center;
+}
+
+/* ---------- Welcome page ---------- */
+.welcome-text {
+    font-size: 14px;
+    line-height: 1.5;                           /* easier to read paragraph */
+    color: #333333;
+    margin: 0 0 20px;
+}
+
+/* ---------- Error page details ---------- */
+.error-details {
+    margin: 0 0 22px;                           /* spacing above the "Back to login" button */
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.error-details dt {
+    font-weight: 700;                           /* label of each detail row */
+    color: #374151;
+}
+
+.error-details dd {
+    margin: 0 0 8px;                            /* small gap between detail entries */
+    color: #4b5563;
+    word-break: break-all;                      /* long paths wrap instead of overflowing */
+}

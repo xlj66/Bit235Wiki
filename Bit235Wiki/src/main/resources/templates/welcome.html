@@ -1,0 +1,38 @@
+<!--
+  Student Name : XUELIJIE
+  Student ID   : 1580892
+  Subject      : BIT235
+  Assessment   : Assessment 2 - Part A - Wiki Administrator Login
+  File         : welcome.html - the page shown after a successful login
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Welcome to the Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<main class="login-card welcome-card">
+
+    <h1 class="login-title">Wiki Administrator</h1>
+
+    <!-- Success banner confirming that the credentials matched the hard-coded values -->
+    <div class="alert alert-success">
+        Welcome, <strong th:text="${username}">admin</strong>! You have logged in successfully.
+    </div>
+
+    <p class="welcome-text">
+        This is the protected area of the wiki. Article and category management will be
+        added in Assessment 2 &ndash; Part B.
+    </p>
+
+    <!-- A GET link is enough for logout because there is no data to submit -->
+    <a class="login-button link-button" th:href="@{/logout}">Logout</a>
+
+</main>
+
+</body>
+</html>
