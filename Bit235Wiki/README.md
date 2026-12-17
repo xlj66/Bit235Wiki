@@ -42,7 +42,7 @@ run the `WikiApplication` class.
 
 | Field | Value |
 | --- | --- |
-| Username | `xuelijie` |
+| Username | `lijie` |
 | Password | `123` |
 
 The two values live in one place only: `CredentialRepository.ACCEPTED_USERNAME` and
